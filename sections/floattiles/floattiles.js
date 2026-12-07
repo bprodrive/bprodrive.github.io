@@ -43,7 +43,20 @@
         size: 86,
         rotation: 7,
         image: svgDataUri(
-          `https://cdn.brandfetch.io/idJpU7Uj-p/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B`
+          `
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 57.1 57.1">
+  <rect width="16.8" height="16.8" fill="#2478BD"/>
+  <rect y="20.2" width="16.8" height="16.8" fill="#2478BD"/>
+  <rect x="20.2" y="20.2" width="16.8" height="16.8" fill="#2478BD"/>
+  <rect x="40.3" y="20.2" width="16.8" height="16.8" fill="#2478BD"/>
+  <rect x="20.2" y="40.3" width="16.8" height="16.8" fill="#2478BD"/>
+  <rect x="40.3" y="40.3" width="16.8" height="16.8" fill="#2478BD"/>
+  <rect x="20.2" width="16.8" height="16.8" fill="#2478BD"/>
+  <rect x="40.3" width="16.8" height="16.8" fill="#41B649"/>
+  <rect y="40.3" width="16.8" height="16.8" fill="#FAA419"/>
+</svg>
+`
         )
       },
       {
