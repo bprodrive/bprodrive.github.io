@@ -43,9 +43,7 @@
         size: 86,
         rotation: 7,
         image: svgDataUri(
-          `
-<svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 57.1 57.1">
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57.1 57.1">
   <rect width="16.8" height="16.8" fill="#2478BD"/>
   <rect y="20.2" width="16.8" height="16.8" fill="#2478BD"/>
   <rect x="20.2" y="20.2" width="16.8" height="16.8" fill="#2478BD"/>
@@ -55,8 +53,7 @@
   <rect x="20.2" width="16.8" height="16.8" fill="#2478BD"/>
   <rect x="40.3" width="16.8" height="16.8" fill="#41B649"/>
   <rect y="40.3" width="16.8" height="16.8" fill="#FAA419"/>
-</svg>
-`
+</svg>`
         )
       },
       {
