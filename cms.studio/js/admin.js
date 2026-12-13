@@ -437,7 +437,7 @@ function showAuthGateway() {
    2. STATE CMS (DEFAULT_CMS_DATA ada di js/default-data.js)
    ============================================================= */
 const STATE_KEY = 'bayu_cms_data';
-const STATE_SCHEMA = 2;
+const STATE_SCHEMA = 3;
 
 let CMS_STATE = {};
 let activeFilter = 'all';
@@ -465,6 +465,11 @@ function normalizeState(raw) {
     settings: { ...d.settings, ...(s.settings || {}) },
     _schema: STATE_SCHEMA
   };
+  const projectAddedInSchema3 = d.experienceProjects.find((item) => item.id === 'ep-mvxcjab111a2a598');
+  if (Number(s._schema || 0) < STATE_SCHEMA && projectAddedInSchema3 &&
+      !out.experienceProjects.some((item) => item && item.id === projectAddedInSchema3.id)) {
+    out.experienceProjects.push({ ...projectAddedInSchema3 });
+  }
   const defaultPortfolio = new Map(d.portfolio.map((item) => [item.id, item]));
   out.portfolio = out.portfolio.map((item) => {
     const fallback = item && defaultPortfolio.get(item.id);
@@ -513,8 +518,11 @@ function postToPreview() {
   if (!f || !f.contentWindow) return;
   try {
     const { settings, ...publicState } = CMS_STATE; // pengaturan GitHub tidak perlu dikirim
-    f.contentWindow.postMessage({ type: 'CMS_UPDATE', data: publicState }, window.location.origin);
-  } catch (e) { /* origin tidak cocok / file:// */ }
+    const targetOrigin = window.location.origin === 'null' ? '*' : window.location.origin;
+    f.contentWindow.postMessage({ type: 'CMS_UPDATE', data: publicState }, targetOrigin);
+  } catch (e) {
+    console.warn('Gagal menyinkronkan data CMS ke pratinjau:', e);
+  }
 }
 
 function initState() {

@@ -63,7 +63,8 @@ const DEFAULT_CMS_DATA = {
     { id: "ep-15", title: "Wisuda Cyber University - Gedung Pewayangan Kautaman", category: "event & broadcast", date: "17 September 2026", role: "Switcher", desc: "Bertanggung jawab sebagai Switcher pada Wisuda Cyber University di Gedung Pewayangan Kautaman.", output: "Memastikan Transisi antar Camera berjalan lancar." },
     { id: "ep-16", title: "SEMOT UBSI 2026", category: "event & broadcast", date: "20 September 2026", role: "Streaming", desc: "Bertanggung jawab sebagai Streaming SEMOT UBSI 2026.", output: "Memastikan Streaming berjalan lancar." },
     { id: "ep-17", title: "Cyber Connect Event - Cyber University", category: "event & broadcast", date: "24 September 2026", role: "Multimedia Operator", desc: "Bertanggung jawab sebagai Multimedia Operator pada Cyber Connect Event Cyber University.", output: "Memastikan semua presentasi dan multimedia berjalan dengan lancar." },
-    { id: "ep-18", title: "IEEE YESIST 12 - UBSI Kaliabang", category: "event & broadcast", date: "2 - 3 Oktober 2026", role: "Switcher", desc: "Bertanggung jawab sebagai Switcher Operator pada Event IEEE YESIST 12 di UBSI Kaliabang", output: "Memastikan Perpindahan Kamera Berjalan Lancar dan sesuai dengan prosedur." }
+    { id: "ep-18", title: "IEEE YESIST 12 - UBSI Kaliabang", category: "event & broadcast", date: "2 - 3 Oktober 2026", role: "Switcher", desc: "Bertanggung jawab sebagai Switcher Operator pada Event IEEE YESIST 12 di UBSI Kaliabang", output: "Memastikan Perpindahan Kamera Berjalan Lancar dan sesuai dengan prosedur." },
+    { id: "ep-mvxcjab111a2a598", title: "Seminar PERADI - Perpustakaan Nasional", category: "event & broadcast", date: "16 Oktober 2026", role: "Switcher", desc: "", output: "Multiview Cam Record dan switching dengan baik" }
   ],
   skills: [
     "Motion Graphic Design",

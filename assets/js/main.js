@@ -1309,7 +1309,7 @@
           const expTotal = expItems.length;
 
           const expKianBody = document.getElementById('expKianBody');
-          if (expKianBody && expItems.length) {
+          if (expKianBody) {
             expKianBody.innerHTML = expItems.map((item, idx) => `
               <div class="exp-project-card" data-category="${item.category || ''}" data-keywords="${((item.role || '') + ' ' + (item.title || '') + ' ' + (item.output || '')).trim()}">
                 <div class="exp-card-header">
