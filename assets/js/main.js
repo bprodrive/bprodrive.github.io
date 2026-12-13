@@ -1189,11 +1189,17 @@
               }[item.id];
 
               if (!fallback) return item;
+              const videoId = getYouTubeId(item.videoUrl);
+              const fallbackVideoId = getYouTubeId(fallback.videoUrl);
+              const staleFallbackThumbnail = item.imageUrl === fallback.imageUrl &&
+                videoId && videoId !== fallbackVideoId;
               return {
                 ...item,
                 title: !item.title || item.title === 'Video Showcase 01' || item.title === 'Video Showcase 02' ? fallback.title : item.title,
                 meta: !item.meta || item.meta === 'Bayu Askar Abdillah — 2026' ? fallback.meta : item.meta,
-                imageUrl: item.imageUrl || fallback.imageUrl,
+                imageUrl: !item.imageUrl || staleFallbackThumbnail
+                  ? (videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : fallback.imageUrl)
+                  : item.imageUrl,
                 videoUrl: item.videoUrl || fallback.videoUrl
               };
             });

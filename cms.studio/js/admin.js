@@ -469,11 +469,17 @@ function normalizeState(raw) {
   out.portfolio = out.portfolio.map((item) => {
     const fallback = item && defaultPortfolio.get(item.id);
     if (!fallback || item.category !== 'video' || fallback.category !== 'video') return item;
+    const videoId = extractYtId(item.videoUrl);
+    const fallbackVideoId = extractYtId(fallback.videoUrl);
+    const staleFallbackThumbnail = item.imageUrl === fallback.imageUrl &&
+      videoId && videoId !== fallbackVideoId;
     return {
       ...item,
       title: !item.title || /^Video Showcase 0[12]$/.test(item.title) ? fallback.title : item.title,
       meta: !item.meta || item.meta === 'Bayu Askar Abdillah — 2026' ? fallback.meta : item.meta,
-      imageUrl: item.imageUrl || fallback.imageUrl,
+      imageUrl: !item.imageUrl || staleFallbackThumbnail
+        ? (videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : fallback.imageUrl)
+        : item.imageUrl,
       videoUrl: item.videoUrl || fallback.videoUrl
     };
   });
