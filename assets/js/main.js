@@ -1170,7 +1170,33 @@
         if (Array.isArray(cmsData.portfolio)) {
           const graphicItems = cmsData.portfolio.filter(item => item.category === 'graphic');
           const motionItems = cmsData.portfolio.filter(item => item.category === 'motion');
-          const videoItems = cmsData.portfolio.filter(item => item.category === 'video');
+          const videoItems = cmsData.portfolio
+            .filter(item => item.category === 'video')
+            .map(item => {
+              const fallback = {
+                'pf-v1': {
+                  title: 'Showreel Video Editing & Cinematography',
+                  meta: 'Production — 2026',
+                  imageUrl: 'https://img.youtube.com/vi/EuUwm5oP_Ac/hqdefault.jpg',
+                  videoUrl: 'https://youtu.be/EuUwm5oP_Ac'
+                },
+                'pf-v2': {
+                  title: 'Highlights Event & Documentation',
+                  meta: 'KIAN Company — 2026',
+                  imageUrl: 'https://img.youtube.com/vi/zDzieLy3zFY/hqdefault.jpg',
+                  videoUrl: 'https://youtu.be/zDzieLy3zFY'
+                }
+              }[item.id];
+
+              if (!fallback) return item;
+              return {
+                ...item,
+                title: !item.title || item.title === 'Video Showcase 01' || item.title === 'Video Showcase 02' ? fallback.title : item.title,
+                meta: !item.meta || item.meta === 'Bayu Askar Abdillah — 2026' ? fallback.meta : item.meta,
+                imageUrl: item.imageUrl || fallback.imageUrl,
+                videoUrl: item.videoUrl || fallback.videoUrl
+              };
+            });
 
           // Update count badge tombol kategori
           const graphicBtnCount = document.querySelector('.portfolio-filter-btn[data-portfolio-target="portfolioModalGraphic"] .pf-count');
@@ -1240,11 +1266,14 @@
           if (videoGallery && videoItems.length) {
             videoGallery.innerHTML = videoItems.map((item, idx) => {
               const videoId = getYouTubeId(item.videoUrl);
+              const thumbnail = item.imageUrl || (videoId
+                ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+                : "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'320'%20height%3D'180'%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20fill%3D'%231b1a20'%2F%3E%3C%2Fsvg%3E");
               return `
                 <div class="work-card">
                   <span class="work-index">${String(idx + 1).padStart(2, '0')} / Video Showcase</span>
                   <div class="work-visual youtube-card" data-video-id="${videoId}" data-url="${item.videoUrl || ''}">
-                    <img src="${item.imageUrl || (videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : '')}" alt="${item.title}" loading="lazy">
+                    <img src="${thumbnail}" alt="${item.title}" loading="lazy">
                     <button class="play-btn" aria-label="Putar Video">
                       <svg viewBox="0 0 24 24" fill="currentColor">
                         <path d="M8 5v14l11-7z" />
@@ -1368,12 +1397,14 @@
 
       // Inisialisasi awal saat load
       try {
-        const saved = localStorage.getItem('bayu_cms_data');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          applyCmsDataToDOM(parsed);
-        } else if (window.__INITIAL_CMS_STATE__) {
+        if (window.__INITIAL_CMS_STATE__) {
           applyCmsDataToDOM(window.__INITIAL_CMS_STATE__);
+        } else {
+          const saved = localStorage.getItem('bayu_cms_data');
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            applyCmsDataToDOM(parsed);
+          }
         }
       } catch (e) {
         console.warn('Gagal memuat CMS state:', e);
@@ -1381,16 +1412,22 @@
 
       // Listener storage event (bila tab admin melakukan save)
       window.addEventListener('storage', (e) => {
-        if (e.key === 'bayu_cms_data' && e.newValue) {
-          try {
+        if (e.key !== 'bayu_cms_data') return;
+        try {
+          if (e.newValue) {
             const data = JSON.parse(e.newValue);
             applyCmsDataToDOM(data);
-          } catch (err) { }
+          } else if (window.__INITIAL_CMS_STATE__) {
+            applyCmsDataToDOM(window.__INITIAL_CMS_STATE__);
+          }
+        } catch (err) {
+          console.warn('Gagal menyinkronkan perubahan CMS:', err);
         }
       });
 
       // Listener postMessage (ketika berjalan di dalam Iframe simulator Live Visual Editor)
       window.addEventListener('message', (e) => {
+        if (e.origin !== window.location.origin || e.source !== window.parent) return;
         if (e.data && e.data.type === 'CMS_UPDATE' && e.data.data) {
           applyCmsDataToDOM(e.data.data);
         }

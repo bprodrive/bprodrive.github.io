@@ -465,6 +465,18 @@ function normalizeState(raw) {
     settings: { ...d.settings, ...(s.settings || {}) },
     _schema: STATE_SCHEMA
   };
+  const defaultPortfolio = new Map(d.portfolio.map((item) => [item.id, item]));
+  out.portfolio = out.portfolio.map((item) => {
+    const fallback = item && defaultPortfolio.get(item.id);
+    if (!fallback || item.category !== 'video' || fallback.category !== 'video') return item;
+    return {
+      ...item,
+      title: !item.title || /^Video Showcase 0[12]$/.test(item.title) ? fallback.title : item.title,
+      meta: !item.meta || item.meta === 'Bayu Askar Abdillah — 2026' ? fallback.meta : item.meta,
+      imageUrl: item.imageUrl || fallback.imageUrl,
+      videoUrl: item.videoUrl || fallback.videoUrl
+    };
+  });
   if (!Array.isArray(out.profile.aboutParagraphs)) out.profile.aboutParagraphs = d.profile.aboutParagraphs;
 
   const seen = new Set();
